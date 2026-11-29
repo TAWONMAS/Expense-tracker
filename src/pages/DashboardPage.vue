@@ -9,13 +9,11 @@
       <q-btn color="primary" icon="add" label="เพิ่มรายการ" to="/add" />
     </div>
 
-    <!-- Loading -->
     <div v-if="transactionStore.loading" class="text-center q-pa-lg">
       <q-spinner color="primary" size="40px" />
       <div class="q-mt-sm">กำลังโหลดรายการ...</div>
     </div>
 
-    <!-- Error -->
     <q-banner
       v-else-if="transactionStore.errorMessage"
       class="bg-red-1 text-negative q-mb-md"
@@ -28,7 +26,6 @@
     </q-banner>
 
     <template v-else>
-      <!-- Summary Cards -->
       <div class="row q-col-gutter-md q-mb-lg">
         <div class="col-12 col-md-4">
           <SummaryCard title="รายรับรวม" :amount="totalIncome" />
@@ -43,7 +40,6 @@
         </div>
       </div>
 
-      <!-- ประวัติรายการ -->
       <q-card class="q-pa-md">
         <div class="text-h6 text-weight-bold q-mb-md">รายการล่าสุด</div>
 
@@ -71,41 +67,34 @@ const $q = useQuasar()
 
 const router = useRouter()
 
-// Load transactions from API
 async function loadTransactions() {
   await transactionStore.fetchTransactions()
 }
 
-// Load data when Dashboard opens
 onMounted(() => {
   loadTransactions()
 })
 
-// Calculate total income
 const totalIncome = computed(() => {
   return transactionStore.transactions
     .filter((item) => item.type === 'income')
     .reduce((total, item) => total + Number(item.amount), 0)
 })
 
-// Calculate total expense
 const totalExpense = computed(() => {
   return transactionStore.transactions
     .filter((item) => item.type === 'expense')
     .reduce((total, item) => total + Number(item.amount), 0)
 })
 
-// Calculate balance
 const balance = computed(() => {
   return totalIncome.value - totalExpense.value
 })
 
-// Go to edit page
 function editTransaction(item) {
   router.push({ name: 'edit-transaction', params: { id: item.id } })
 }
 
-// Delete transaction
 function deleteTransaction(id) {
   $q.dialog({
     title: 'ยืนยันการลบ',

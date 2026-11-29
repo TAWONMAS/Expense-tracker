@@ -31,7 +31,6 @@
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
-
 import TransactionForm from '@/components/TransactionForm.vue'
 import { transactionService } from '@/services/transaction.service'
 import { useTransactionStore } from '@/stores/transaction-store'
@@ -51,7 +50,6 @@ const saving = ref(false)
 onMounted(async () => {
   try {
     const data = await transactionService.getById(route.params.id)
-    // only the owner may edit
     if (!data || String(data.userId) !== String(auth.user?.id)) {
       notFound.value = true
     } else {
