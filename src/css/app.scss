@@ -1,0 +1,9 @@
+// app global css
+@font-face {
+  font-family: prompt;
+  src: url(./font/Prompt-Regular.ttf);
+}
+
+body {
+  font-family: prompt, sans-serif;
+}
